@@ -15,6 +15,9 @@ Dicionário de interpretações do Tarô com 15 mestres diferentes. App React/Vi
 ### [`lenormand-app/`](./lenormand-app/)
 Lenormand Pairs: leitor de combinações do baralho Lenormand para celular — uma página, telas verticais, tudo ao alcance do polegar. Usa só o conteúdo de [`lenormand/`](./lenormand/): combinações, palavras-chave, significados e comparações de cada carta.
 
+### [`waite-analises/`](./waite-analises/)
+Consulta rápida das 21 cartas analisadas a partir de Waite: texto-fonte, núcleo consolidado e análise de cada uma, com busca e filtros por naipe e por padrão. Uma página, abre direto no navegador.
+
 ### [`gen/`](./gen/)
 Experimento paralelo de visualização dos Arcanos Maiores.
 Em [`gen/layouts/`](./gen/layouts/) há seis protótipos de layout do gerador para uso no
@@ -33,6 +36,7 @@ tarô/
 ├── taro-quebrado/     leitor de combinações (app web)
 ├── tarot-polis/       dicionário interpretativo com múltiplos mestres (app React)
 ├── lenormand-app/     combinações e cartas do Lenormand (app web, celular)
+├── waite-analises/    21 cartas analisadas: fonte, núcleo e análise (página única)
 ├── gen/               visualizador de arcanos (experimento)
 ├── combinations/      notas sobre dinâmicas e combinações
 ├── new/               rascunhos e trabalho em andamento

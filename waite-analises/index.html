@@ -31,7 +31,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #16140F;
     --face: #1F1C16;
     --ink: #ECE5D8;
@@ -47,6 +47,22 @@
     color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+    --paper: #16140F;
+    --face: #1F1C16;
+    --ink: #ECE5D8;
+    --muted: #A69C89;
+    --rule: #34302A;
+    --wash: #2A261F;
+    --mark: #6B5414;
+    --paus: #E28B60;
+    --copas: #84B5DE;
+    --espadas: #A9ACDB;
+    --ouros: #D6B55C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -373,8 +389,8 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
       <main class="home view"><div class="wrap">
         <div id="results"></div>
         <div class="home-links">
-          <a class="doc-link" href="#/metodo"><b>Método</b><span>Nota metodológica e critério de seleção</span></a>
-          <a class="doc-link" href="#/sintese"><b>Síntese</b><span>Padrões recorrentes e revisões</span></a>
+          <a class="doc-link" href="#metodo"><b>Método</b><span>Nota metodológica e critério de seleção</span></a>
+          <a class="doc-link" href="#sintese"><b>Síntese</b><span>Padrões recorrentes e revisões</span></a>
         </div>
       </div></main>`;
     renderResults(visible);
@@ -388,7 +404,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
     q.addEventListener("keydown", e => {
       if (e.key === "Enter") {
         const first = cards.filter(matches)[0];
-        if (first) location.hash = "#/c/" + first.id;
+        if (first) location.hash = "#" + first.id;
       }
     });
     app.querySelector("#clear").addEventListener("click", () => { state.q = ""; renderHome(); app.querySelector("#q").focus(); });
@@ -422,7 +438,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
   }
 
   function item(c) {
-    return `<a class="item" href="#/c/${c.id}" style="${suitVar(c)}">
+    return `<a class="item" href="#${c.id}" style="${suitVar(c)}">
       <img src="${c.img}" alt="" loading="lazy" width="58" height="100">
       <div>
         <h3>${esc(c.pt)}</h3>
@@ -432,7 +448,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
       </div></a>`;
   }
   function tile(c) {
-    return `<a class="tile" href="#/c/${c.id}" style="${suitVar(c)}">
+    return `<a class="tile" href="#${c.id}" style="${suitVar(c)}">
       <img src="${c.img}" alt="${esc(c.pt)}" loading="lazy"><span>${esc(c.pt)}</span></a>`;
   }
 
@@ -491,7 +507,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
       const id = nameIndex.get(fold(raw));
       if (id && id !== selfId && !em.closest("a")) {
         const a = document.createElement("a");
-        a.href = "#/c/" + id; a.className = "xref";
+        a.href = "#" + id; a.className = "xref";
         em.replaceWith(a); a.appendChild(em);
       }
     });
@@ -500,7 +516,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
   // ---------- card ----------
   function renderCard(id, tab) {
     const c = byId[id];
-    if (!c) { location.replace("#/"); return; }
+    if (!c) { location.replace("#cartas"); return; }
     const idx = cards.indexOf(c);
     const prev = cards[idx - 1], next = cards[idx + 1];
     document.title = `${c.pt} · Waite`;
@@ -511,7 +527,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
 
     app.innerHTML = `
       <header class="bar card-bar"><div class="wrap row">
-        <a class="icon-btn" href="#/" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
+        <a class="icon-btn" href="#cartas" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
         <span class="pos">${idx + 1} / ${cards.length}</span>
       </div></header>
       <article class="view" style="${suitVar(c)}"><div class="wrap">
@@ -528,7 +544,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
           <div class="eyebrow">${KIND[c.kind]}</div>
           <p>${highlightText(c.nucleo)}</p>
         </section>
-        ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<a class="chip" href="#/" data-goto-pat="${t}">${PAT[t].label}</a>`).join("")}</div>` : ""}
+        ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<a class="chip" href="#cartas" data-goto-pat="${t}">${PAT[t].label}</a>`).join("")}</div>` : ""}
         <div class="tabs" role="tablist">
           ${tabs.map(t => `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${t === active}">${t.label}<span class="n" hidden></span></button>`).join("")}
         </div>
@@ -538,9 +554,9 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
         </div>
       </div></article>
       <nav class="pager" aria-label="Navegar entre cartas"><div class="wrap">
-        ${prev ? `<a class="prev" href="#/c/${prev.id}"><img src="${prev.img}" alt=""><span class="lbl"><small>Anterior</small><b>${esc(prev.pt)}</b></span></a>` : "<span></span>"}
-        <a class="icon-btn home-btn" href="#/" aria-label="Todas as cartas">${ICON.grid}</a>
-        ${next ? `<a class="next" href="#/c/${next.id}"><span class="lbl"><small>Próxima</small><b>${esc(next.pt)}</b></span><img src="${next.img}" alt=""></a>` : "<span></span>"}
+        ${prev ? `<a class="prev" href="#${prev.id}"><img src="${prev.img}" alt=""><span class="lbl"><small>Anterior</small><b>${esc(prev.pt)}</b></span></a>` : "<span></span>"}
+        <a class="icon-btn home-btn" href="#cartas" aria-label="Todas as cartas">${ICON.grid}</a>
+        ${next ? `<a class="next" href="#${next.id}"><span class="lbl"><small>Próxima</small><b>${esc(next.pt)}</b></span><img src="${next.img}" alt=""></a>` : "<span></span>"}
       </div></nav>`;
 
     // sticky tabs sit under the bar
@@ -566,7 +582,7 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
     app.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
       const key = b.dataset.tab;
       const keepTop = window.scrollY > tabsOffset();
-      location.replace(`#/c/${c.id}` + (key === "analise" ? "" : "/" + key));
+      location.replace(`#${c.id}` + (key === "analise" ? "" : "-" + key));
       if (keepTop) requestAnimationFrame(() => window.scrollTo(0, tabsOffset()));
     }));
     app.querySelectorAll("[data-goto-pat]").forEach(a => a.addEventListener("click", () => {
@@ -596,8 +612,8 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
     document.title = (isNota ? "Método" : "Síntese") + " · Waite";
     app.innerHTML = `
       <header class="bar card-bar"><div class="wrap row">
-        <a class="icon-btn" href="#/" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
-        <a class="icon-btn" href="${isNota ? "#/sintese" : "#/metodo"}">${isNota ? "Síntese" : "Método"}</a>
+        <a class="icon-btn" href="#cartas" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
+        <a class="icon-btn" href="${isNota ? "#sintese" : "#metodo"}">${isNota ? "Síntese" : "Método"}</a>
       </div></header>
       <main class="doc view"><div class="wrap">
         <h2 class="doc-title">${isNota ? "Método" : "Síntese"}</h2>
@@ -610,12 +626,18 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
   }
 
   // ---------- routing ----------
-  let lastRoute = "";
+  let lastRoute = "home";
+  // routes: #cartas (or empty) · #metodo · #sintese · #<card-id> · #<card-id>-waite / -bunning
+  function parseHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    if (h === "metodo" || h === "sintese") return { kind: h };
+    const m = h.match(/^(.+?)(?:-(waite|bunning))?$/);
+    if (m && byId[m[1]]) return { kind: "c", id: m[1], tab: m[2] };
+    return { kind: "home" };
+  }
   function route() {
-    const h = location.hash.replace(/^#\/?/, "");
-    const [kind, id, tab] = h.split("/");
-    const wasHome = lastRoute === "" || lastRoute === "home";
-    if (wasHome && kind !== "" && kind !== undefined) state.homeScroll = window.scrollY;
+    const { kind, id, tab } = parseHash();
+    if (lastRoute === "home" && kind !== "home") state.homeScroll = window.scrollY;
     const sameCard = kind === "c" && lastRoute.startsWith("c/" + id + "/");
 
     if (kind === "c") {
@@ -665,8 +687,8 @@ main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
       if (e.key === "ArrowRight") { const a = app.querySelector(".pager a.next"); if (a) location.hash = a.getAttribute("href"); }
       if (e.key === "ArrowLeft") { const a = app.querySelector(".pager a.prev"); if (a) location.hash = a.getAttribute("href"); }
     }
-    if (e.key === "Escape" && lastRoute !== "home") location.hash = "#/";
-    if (e.key === "/") { e.preventDefault(); if (lastRoute !== "home") location.hash = "#/"; setTimeout(() => { const q = app.querySelector("#q"); if (q) q.focus(); }, 0); }
+    if (e.key === "Escape" && lastRoute !== "home") location.hash = "#cartas";
+    if (e.key === "/") { e.preventDefault(); if (lastRoute !== "home") location.hash = "#cartas"; setTimeout(() => { const q = app.querySelector("#q"); if (q) q.focus(); }, 0); }
   });
 
   route();

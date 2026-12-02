@@ -25,8 +25,8 @@ no `index.html` gerado.
   textos viram links.
 - **Método** e **Síntese:** a nota metodológica e o quadro de padrões, com
   links para as cartas.
-- Cada tela tem endereço próprio (`#/c/king-of-swords`,
-  `#/c/seven-of-cups/bunning`, `#/sintese`), então dá para salvar atalhos.
+- Cada tela tem endereço próprio (`#king-of-swords`,
+  `#seven-of-cups-bunning`, `#sintese`), então dá para salvar atalhos.
 
 ## Abrindo
 

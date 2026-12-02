@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waite · 21 cartas analisadas</title>
+<meta name="description" content="Consulta rápida das 21 cartas analisadas a partir de The Pictorial Key to the Tarot: texto-fonte, núcleo consolidado e percurso analítico.">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root {
+  --paper: #F4EFE6;
+  --face: #FBF8F2;
+  --ink: #221E17;
+  --muted: #6E6656;
+  --rule: #DED5C4;
+  --wash: #EDE5D6;
+  --mark: #F3D77A;
+  --paus: #A84B24;
+  --copas: #2C6390;
+  --espadas: #575B8A;
+  --ouros: #8C6A12;
+  --shadow: 0 1px 2px rgba(60, 45, 20, .08), 0 4px 14px rgba(60, 45, 20, .06);
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --display: "Old Standard TT", "Literata", Georgia, serif;
+  --ui: "IBM Plex Sans Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16140F;
+    --face: #1F1C16;
+    --ink: #ECE5D8;
+    --muted: #A69C89;
+    --rule: #34302A;
+    --wash: #2A261F;
+    --mark: #6B5414;
+    --paus: #E28B60;
+    --copas: #84B5DE;
+    --espadas: #A9ACDB;
+    --ouros: #D6B55C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- shared chrome ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+.ui { font-family: var(--ui); }
+.eyebrow {
+  font: 600 12px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.chip {
+  text-decoration: none;
+  font: 500 14px/1 var(--ui);
+  border: 1px solid var(--rule); background: var(--face);
+  border-radius: 999px; padding: 8px 13px; white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip[aria-pressed="true"] .dot { background: var(--paper) !important; }
+.chip .count { color: var(--muted); font-weight: 400; }
+.chip[aria-pressed="true"] .count { color: inherit; opacity: .7; }
+.chips {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -16px; padding: 2px 16px;
+  scroll-padding: 16px;
+}
+.chips::-webkit-scrollbar { display: none; }
+.icon-btn {
+  text-decoration: none;
+  border: 0; background: none; cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 500 15px/1 var(--ui); color: var(--ink); border-radius: 10px;
+}
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.icon-btn svg { width: 22px; height: 22px; }
+:focus-visible { outline: 2px solid var(--copas); outline-offset: 2px; }
+.badge {
+  font: 500 12px/1 var(--ui); letter-spacing: .02em;
+  border-radius: 6px; padding: 4px 7px; border: 1px solid var(--rule); color: var(--muted);
+  white-space: nowrap;
+}
+.badge.estrita { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.badge.transicao { border-style: dashed; }
+.badge.conf::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0; background: var(--muted); }
+.badge.conf.alta::before { background: #4F8A4B; }
+.badge.conf.moderada-alta::before { background: #9A9A3A; }
+.badge.conf.moderada::before { background: #C08A2E; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* ---------- home ---------- */
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+h1 {
+  font: 700 26px/1.1 var(--display); margin: 0; letter-spacing: .01em;
+}
+h1 small { display: block; font: 400 13px/1.3 var(--ui); color: var(--muted); letter-spacing: 0; margin-top: 3px; }
+.search {
+  margin: 10px 0 10px; position: relative;
+}
+.search input {
+  width: 100%; font: 16px/1 var(--ui); color: var(--ink);
+  background: var(--face); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 12px 40px 12px 40px; -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: var(--muted); }
+.search svg.lens { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); }
+.search .clear { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); }
+.filters { display: grid; gap: 8px; }
+.home-tools { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 4px; }
+.home-tools .eyebrow { margin: 0; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--face); padding: 7px 11px; cursor: pointer; font: 500 13px/1 var(--ui); color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--wash); color: var(--ink); }
+main.home { padding: 0 16px calc(env(safe-area-inset-bottom) + 40px); }
+.group-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+}
+.group-head h2 { font: 700 21px/1 var(--display); margin: 0; }
+.group-head span { font: 400 13px/1 var(--ui); color: var(--muted); }
+.list { display: grid; gap: 10px; }
+.item {
+  display: grid; grid-template-columns: 58px 1fr; gap: 13px; align-items: start;
+  background: var(--face); border: 1px solid var(--rule); border-radius: 14px;
+  padding: 11px 13px 12px 11px; text-decoration: none; box-shadow: var(--shadow);
+  border-left: 4px solid var(--suit);
+}
+.item img { width: 58px; height: 100px; object-fit: cover; border-radius: 5px; display: block; background: var(--wash); }
+.item h3 { font: 600 17px/1.25 var(--serif); margin: 1px 0 0; }
+.item .en { font: 400 13px/1.3 var(--ui); color: var(--muted); }
+.item p {
+  margin: 6px 0 8px; font-size: 15px; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 10px; }
+.tile { text-decoration: none; display: block; text-align: center; }
+.tile img {
+  width: 100%; aspect-ratio: 260 / 449; object-fit: cover; border-radius: 7px; display: block;
+  box-shadow: var(--shadow); background: var(--wash); border-bottom: 4px solid var(--suit);
+}
+.tile span { display: block; font: 500 13px/1.25 var(--ui); margin-top: 6px; }
+.empty { text-align: center; color: var(--muted); padding: 50px 10px; font-family: var(--ui); }
+.home-links { display: flex; gap: 10px; margin: 30px 0 0; }
+.doc-link {
+  flex: 1; display: block; text-decoration: none; background: var(--face);
+  border: 1px solid var(--rule); border-radius: 14px; padding: 14px 15px;
+}
+.doc-link b { display: block; font: 700 18px/1.2 var(--display); }
+.doc-link span { display: block; margin-top: 4px; font: 400 13px/1.35 var(--ui); color: var(--muted); }
+
+/* ---------- card view ---------- */
+.card-bar .row { display: flex; align-items: center; justify-content: space-between; }
+.card-bar .pos { font: 500 13px/1 var(--ui); color: var(--muted); }
+.hero { display: grid; grid-template-columns: 104px 1fr; gap: 16px; padding: 18px 16px 6px; align-items: start; }
+.hero img {
+  width: 104px; border-radius: 7px; display: block; box-shadow: var(--shadow);
+  aspect-ratio: 260 / 449; object-fit: cover; background: var(--wash); cursor: zoom-in;
+}
+.hero .eyebrow { color: var(--suit); }
+.hero h2 { font: 700 30px/1.08 var(--display); margin: 6px 0 2px; }
+.hero .en { font: 400 15px/1.3 var(--ui); color: var(--muted); }
+.hero .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.nucleo {
+  margin: 12px 16px 4px; padding: 14px 16px 15px; border-radius: 14px;
+  background: color-mix(in srgb, var(--suit) 9%, var(--face));
+  border: 1px solid color-mix(in srgb, var(--suit) 30%, var(--rule));
+}
+.nucleo .eyebrow { color: var(--suit); }
+.nucleo p { margin: 7px 0 0; font: 400 19px/1.45 var(--serif); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 2px; }
+.tags .chip { font-size: 13px; min-height: 32px; padding: 6px 11px; }
+.tabs {
+  position: sticky; z-index: 9; display: flex; gap: 4px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: 8px 16px 0; margin-top: 14px; border-bottom: 1px solid var(--rule);
+}
+.tabs button {
+  border: 0; background: none; cursor: pointer; padding: 10px 12px 11px; min-height: 44px;
+  font: 600 15px/1 var(--ui); color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--suit); }
+.tabs button .n { font-weight: 400; font-size: 12px; background: var(--mark); color: var(--ink); border-radius: 8px; padding: 1px 6px; margin-left: 5px; }
+.panel { padding: 6px 16px calc(env(safe-area-inset-bottom) + 110px); }
+.panel-note { font: 400 13px/1.4 var(--ui); color: var(--muted); margin: 14px 0 0; }
+
+/* rendered markdown */
+.prose { overflow-wrap: anywhere; }
+.prose p, .prose ul, .prose ol { margin: 12px 0; }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li { margin: 8px 0; }
+.prose li > ul, .prose li > ol { margin: 6px 0; }
+.prose li::marker { color: var(--muted); }
+.prose strong { font-weight: 600; }
+.prose h2, .prose h3 { font-family: var(--display); line-height: 1.2; }
+.prose code {
+  font: 500 .8em/1 var(--mono); background: var(--wash); border-radius: 4px; padding: 2px 4px;
+}
+.prose code.id { white-space: nowrap; overflow-wrap: normal; }
+.prose code.phrase {
+  font: italic 400 1em/inherit var(--serif); padding: 1px 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 24px 0; }
+.prose a.xref { color: var(--copas); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.prose blockquote { margin: 12px 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--rule); color: var(--muted); }
+.folio {
+  background: var(--face); border: 1px solid var(--rule); border-radius: 14px;
+  padding: 6px 18px; margin-top: 14px; font-size: 17.5px; line-height: 1.65;
+}
+.folio em { color: var(--muted); }
+.folio p:has(> em:only-child) { font-size: 14px; line-height: 1.5; }
+
+/* bottom nav */
+.pager {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 12;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--rule);
+  padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
+}
+.pager .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+.pager a {
+  display: flex; align-items: center; gap: 9px; text-decoration: none; min-height: 48px;
+  padding: 4px 6px; border-radius: 10px; min-width: 0;
+}
+.pager a.next { justify-content: flex-end; text-align: right; }
+.pager img { width: 26px; height: 45px; object-fit: cover; border-radius: 3px; flex: none; }
+.pager .lbl { min-width: 0; }
+.pager .lbl small { display: block; font: 400 11px/1.2 var(--ui); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.pager .lbl b { display: block; font: 600 14px/1.25 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pager .home-btn { font-size: 13px; }
+
+/* doc view */
+.doc { padding: 4px 16px calc(env(safe-area-inset-bottom) + 50px); }
+.doc h2.doc-title { font: 700 30px/1.1 var(--display); margin: 22px 0 4px; }
+.doc .lede { color: var(--muted); font: 400 14px/1.45 var(--ui); margin: 0 0 6px; }
+
+/* image zoom */
+.zoom {
+  position: fixed; inset: 0; z-index: 30; background: rgba(10, 8, 5, .82);
+  display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+.zoom img { max-height: 86vh; max-width: 92vw; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+
+@media (min-width: 720px) {
+  body { font-size: 18px; }
+  .hero { grid-template-columns: 140px 1fr; gap: 22px; padding-top: 26px; }
+  .hero img { width: 140px; }
+  .hero h2 { font-size: 38px; }
+  .list { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: in .18s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>/*__DATA__*/</script>
+<script>
+(() => {
+  const D = window.TAROT;
+  const cards = D.cards;
+  const byId = Object.fromEntries(cards.map(c => [c.id, c]));
+  const SUITS = [
+    { id: "paus", label: "Paus" },
+    { id: "copas", label: "Copas" },
+    { id: "espadas", label: "Espadas" },
+    { id: "ouros", label: "Ouros" },
+  ];
+  const STAGE = { pre: "Pré-regra", transicao: "Transição", estrita: "Regra estrita" };
+  const KIND = { nucleo: "Núcleo consolidado", hipotese: "Hipótese vencedora", resultado: "Resultado" };
+  const PAT = Object.fromEntries(D.patterns.map(p => [p.id, p]));
+  const app = document.getElementById("app");
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("waite:" + k); return v == null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("waite:" + k, v); } catch {} },
+  };
+  const state = { q: "", suit: "", pat: "", layout: store.get("layout", "list"), homeScroll: 0 };
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const tokens = () => fold(state.q).split(/\s+/).filter(t => t.length > 1);
+  const suitVar = c => `--suit: var(--${c.suit})`;
+  const foldedText = Object.fromEntries(cards.map(c => [c.id, fold(c.text)]));
+  // PT names → ids, for cross-links inside the texts
+  const nameIndex = new Map(cards.map(c => [fold(c.pt), c.id]));
+
+  const ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    lens: '<svg class="lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>',
+  };
+
+  function matches(c) {
+    if (state.suit && c.suit !== state.suit) return false;
+    if (state.pat && !c.tags.includes(state.pat)) return false;
+    const t = tokens();
+    if (t.length) {
+      const hay = foldedText[c.id];
+      if (!t.every(x => hay.includes(x))) return false;
+    }
+    return true;
+  }
+
+  function badges(c) {
+    return `<span class="badge ${c.stage}">${STAGE[c.stage]}</span>` +
+           `<span class="badge conf ${c.conf}">${c.conf}</span>`;
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    document.title = "Waite · 21 cartas analisadas";
+    const visible = cards.filter(matches);
+    const suitCount = id => cards.filter(c => c.suit === id && (!state.pat || c.tags.includes(state.pat))).length;
+    const patCount = id => cards.filter(c => c.tags.includes(id) && (!state.suit || c.suit === state.suit)).length;
+
+    app.innerHTML = `
+      <header class="bar"><div class="wrap">
+        <div class="title-row">
+          <h1>Waite<small>21 cartas · texto-fonte, núcleo e análise</small></h1>
+          <div class="seg ui" role="group" aria-label="Exibição">
+            <button type="button" data-layout="list" aria-pressed="${state.layout === "list"}">Lista</button>
+            <button type="button" data-layout="grid" aria-pressed="${state.layout === "grid"}">Grade</button>
+          </div>
+        </div>
+        <div class="search">${ICON.lens}
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Buscar em todos os textos…" value="${esc(state.q)}" aria-label="Buscar">
+          <button type="button" class="icon-btn clear" id="clear" aria-label="Limpar busca" ${state.q ? "" : "hidden"}>${ICON.x}</button>
+        </div>
+        <div class="filters">
+          <div class="chips" role="group" aria-label="Naipe">
+            <button type="button" class="chip" data-suit="" aria-pressed="${!state.suit}">Todas</button>
+            ${SUITS.map(s => `<button type="button" class="chip" data-suit="${s.id}" aria-pressed="${state.suit === s.id}"><span class="dot" style="background:var(--${s.id})"></span>${s.label} <span class="count">${suitCount(s.id)}</span></button>`).join("")}
+          </div>
+          <div class="chips" role="group" aria-label="Padrão do quadro-síntese">
+            ${D.patterns.map(p => `<button type="button" class="chip" data-pat="${p.id}" aria-pressed="${state.pat === p.id}">${p.label} <span class="count">${patCount(p.id)}</span></button>`).join("")}
+          </div>
+        </div>
+      </div></header>
+      <main class="home view"><div class="wrap">
+        <div id="results"></div>
+        <div class="home-links">
+          <a class="doc-link" href="#/metodo"><b>Método</b><span>Nota metodológica e critério de seleção</span></a>
+          <a class="doc-link" href="#/sintese"><b>Síntese</b><span>Padrões recorrentes e revisões</span></a>
+        </div>
+      </div></main>`;
+    renderResults(visible);
+
+    const q = app.querySelector("#q");
+    q.addEventListener("input", () => {
+      state.q = q.value;
+      app.querySelector("#clear").hidden = !state.q;
+      renderResults(cards.filter(matches));
+    });
+    q.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const first = cards.filter(matches)[0];
+        if (first) location.hash = "#/c/" + first.id;
+      }
+    });
+    app.querySelector("#clear").addEventListener("click", () => { state.q = ""; renderHome(); app.querySelector("#q").focus(); });
+    app.querySelectorAll("[data-suit]").forEach(b => b.addEventListener("click", () => {
+      state.suit = b.dataset.suit === state.suit ? "" : b.dataset.suit; renderHome();
+    }));
+    app.querySelectorAll("[data-pat]").forEach(b => b.addEventListener("click", () => {
+      state.pat = b.dataset.pat === state.pat ? "" : b.dataset.pat; renderHome();
+    }));
+    app.querySelectorAll("[data-layout]").forEach(b => b.addEventListener("click", () => {
+      state.layout = b.dataset.layout; store.set("layout", state.layout); renderHome();
+    }));
+  }
+
+  function renderResults(visible) {
+    const box = app.querySelector("#results");
+    if (!visible.length) {
+      box.innerHTML = `<div class="empty">Nenhuma carta encontrada.<br>Tente outro termo ou limpe os filtros.</div>`;
+      return;
+    }
+    const groups = SUITS.map(s => ({ s, items: visible.filter(c => c.suit === s.id) })).filter(g => g.items.length);
+    const filtered = state.q || state.pat;
+    box.innerHTML = groups.map(g => `
+      <section>
+        <div class="group-head"><h2>${g.s.label}</h2><span>${g.items.length} ${g.items.length === 1 ? "carta" : "cartas"}</span></div>
+        ${state.layout === "grid"
+          ? `<div class="grid">${g.items.map(tile).join("")}</div>`
+          : `<div class="list">${g.items.map(item).join("")}</div>`}
+      </section>`).join("") +
+      (filtered ? `<p class="empty" style="padding:24px 0 0">${visible.length} de ${cards.length} cartas</p>` : "");
+  }
+
+  function item(c) {
+    return `<a class="item" href="#/c/${c.id}" style="${suitVar(c)}">
+      <img src="${c.img}" alt="" loading="lazy" width="58" height="100">
+      <div>
+        <h3>${esc(c.pt)}</h3>
+        <div class="en">${esc(c.en)}</div>
+        <p>${highlightText(c.nucleo)}</p>
+        <div class="badges">${badges(c)}</div>
+      </div></a>`;
+  }
+  function tile(c) {
+    return `<a class="tile" href="#/c/${c.id}" style="${suitVar(c)}">
+      <img src="${c.img}" alt="${esc(c.pt)}" loading="lazy"><span>${esc(c.pt)}</span></a>`;
+  }
+
+  // highlight query tokens inside a plain string (for núcleo snippets)
+  function highlightText(s) {
+    const t = tokens();
+    if (!t.length) return esc(s);
+    const f = fold(s);
+    const hits = new Array(s.length).fill(false);
+    t.forEach(tok => { let i = f.indexOf(tok); while (i !== -1) { for (let k = i; k < i + tok.length; k++) hits[k] = true; i = f.indexOf(tok, i + 1); } });
+    let out = "", open = false;
+    for (let i = 0; i < s.length; i++) {
+      if (hits[i] && !open) { out += "<mark>"; open = true; }
+      if (!hits[i] && open) { out += "</mark>"; open = false; }
+      out += esc(s[i]);
+    }
+    return out + (open ? "</mark>" : "");
+  }
+
+  // highlight query tokens inside rendered HTML; returns number of marks
+  function highlightDom(root) {
+    const t = tokens();
+    if (!t.length) return 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let count = 0;
+    nodes.forEach(node => {
+      const s = node.nodeValue;
+      // per-char fold keeps indices aligned with the original string
+      const f = Array.from(s, ch => fold(ch) || ch).join("");
+      if (f.length !== s.length) return;
+      const ranges = [];
+      t.forEach(tok => { let i = f.indexOf(tok); while (i !== -1) { ranges.push([i, i + tok.length]); i = f.indexOf(tok, i + tok.length); } });
+      if (!ranges.length) return;
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged = [];
+      ranges.forEach(r => { const last = merged[merged.length - 1]; if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push(r.slice()); });
+      const frag = document.createDocumentFragment();
+      let pos = 0;
+      merged.forEach(([a, b]) => {
+        if (a > pos) frag.appendChild(document.createTextNode(s.slice(pos, a)));
+        const m = document.createElement("mark"); m.textContent = s.slice(a, b); frag.appendChild(m);
+        pos = b; count++;
+      });
+      if (pos < s.length) frag.appendChild(document.createTextNode(s.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    return count;
+  }
+
+  // turn *Nome da Carta* references into links
+  function linkify(root, selfId) {
+    root.querySelectorAll("em").forEach(em => {
+      const raw = em.textContent.replace(/\s*\(.*\)\s*$/, "").trim();
+      const id = nameIndex.get(fold(raw));
+      if (id && id !== selfId && !em.closest("a")) {
+        const a = document.createElement("a");
+        a.href = "#/c/" + id; a.className = "xref";
+        em.replaceWith(a); a.appendChild(em);
+      }
+    });
+  }
+
+  // ---------- card ----------
+  function renderCard(id, tab) {
+    const c = byId[id];
+    if (!c) { location.replace("#/"); return; }
+    const idx = cards.indexOf(c);
+    const prev = cards[idx - 1], next = cards[idx + 1];
+    document.title = `${c.pt} · Waite`;
+
+    const tabs = [{ key: "analise", label: "Análise", html: c.analysis ? c.analysis.html : "", note: c.analysis ? c.analysis.note : "" }]
+      .concat(c.sources.map(s => ({ key: s.label.toLowerCase(), label: s.label, html: s.html, note: s.note, folio: true })));
+    const active = tabs.find(t => t.key === tab) || tabs[0];
+
+    app.innerHTML = `
+      <header class="bar card-bar"><div class="wrap row">
+        <a class="icon-btn" href="#/" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
+        <span class="pos">${idx + 1} / ${cards.length}</span>
+      </div></header>
+      <article class="view" style="${suitVar(c)}"><div class="wrap">
+        <div class="hero">
+          <img src="${c.img}" alt="${esc(c.en)}" id="hero-img">
+          <div>
+            <div class="eyebrow">${c.suitPt}</div>
+            <h2>${esc(c.pt)}</h2>
+            <div class="en">${esc(c.en)}</div>
+            <div class="badges">${badges(c)}</div>
+          </div>
+        </div>
+        <section class="nucleo" aria-label="${KIND[c.kind]}">
+          <div class="eyebrow">${KIND[c.kind]}</div>
+          <p>${highlightText(c.nucleo)}</p>
+        </section>
+        ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<a class="chip" href="#/" data-goto-pat="${t}">${PAT[t].label}</a>`).join("")}</div>` : ""}
+        <div class="tabs" role="tablist">
+          ${tabs.map(t => `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${t === active}">${t.label}<span class="n" hidden></span></button>`).join("")}
+        </div>
+        <div class="panel" role="tabpanel">
+          ${active.note ? `<p class="panel-note">${active.note}</p>` : ""}
+          <div class="prose ${active.folio ? "folio" : ""}" id="prose">${active.html}</div>
+        </div>
+      </div></article>
+      <nav class="pager" aria-label="Navegar entre cartas"><div class="wrap">
+        ${prev ? `<a class="prev" href="#/c/${prev.id}"><img src="${prev.img}" alt=""><span class="lbl"><small>Anterior</small><b>${esc(prev.pt)}</b></span></a>` : "<span></span>"}
+        <a class="icon-btn home-btn" href="#/" aria-label="Todas as cartas">${ICON.grid}</a>
+        ${next ? `<a class="next" href="#/c/${next.id}"><span class="lbl"><small>Próxima</small><b>${esc(next.pt)}</b></span><img src="${next.img}" alt=""></a>` : "<span></span>"}
+      </div></nav>`;
+
+    // sticky tabs sit under the bar
+    const bar = app.querySelector(".bar");
+    app.querySelector(".tabs").style.top = bar.offsetHeight + "px";
+
+    const prose = app.querySelector("#prose");
+    linkify(prose, c.id);
+    const marks = highlightDom(prose);
+
+    // search hit counts per tab
+    const t = tokens();
+    if (t.length) {
+      tabs.forEach(tb => {
+        const tmp = document.createElement("div"); tmp.innerHTML = tb.html;
+        const f = fold(tmp.textContent);
+        let n = 0; t.forEach(tok => { let i = f.indexOf(tok); while (i !== -1) { n++; i = f.indexOf(tok, i + tok.length); } });
+        const badge = app.querySelector(`[data-tab="${tb.key}"] .n`);
+        if (n) { badge.textContent = n; badge.hidden = false; }
+      });
+    }
+
+    app.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+      const key = b.dataset.tab;
+      const keepTop = window.scrollY > tabsOffset();
+      location.replace(`#/c/${c.id}` + (key === "analise" ? "" : "/" + key));
+      if (keepTop) requestAnimationFrame(() => window.scrollTo(0, tabsOffset()));
+    }));
+    app.querySelectorAll("[data-goto-pat]").forEach(a => a.addEventListener("click", () => {
+      state.pat = a.dataset.gotoPat; state.suit = ""; state.homeScroll = 0;
+    }));
+    app.querySelector("#hero-img").addEventListener("click", () => zoom(c));
+
+    return marks;
+  }
+
+  function tabsOffset() {
+    const tabs = app.querySelector(".tabs"), bar = app.querySelector(".bar");
+    if (!tabs) return 0;
+    return tabs.getBoundingClientRect().top + window.scrollY - bar.offsetHeight;
+  }
+
+  function zoom(c) {
+    const z = document.createElement("div");
+    z.className = "zoom"; z.innerHTML = `<img src="${c.img}" alt="${esc(c.en)}">`;
+    z.addEventListener("click", () => z.remove());
+    document.body.appendChild(z);
+  }
+
+  // ---------- docs ----------
+  function renderDoc(which) {
+    const isNota = which === "metodo";
+    document.title = (isNota ? "Método" : "Síntese") + " · Waite";
+    app.innerHTML = `
+      <header class="bar card-bar"><div class="wrap row">
+        <a class="icon-btn" href="#/" aria-label="Voltar às cartas">${ICON.back}<span>Cartas</span></a>
+        <a class="icon-btn" href="${isNota ? "#/sintese" : "#/metodo"}">${isNota ? "Síntese" : "Método"}</a>
+      </div></header>
+      <main class="doc view"><div class="wrap">
+        <h2 class="doc-title">${isNota ? "Método" : "Síntese"}</h2>
+        <p class="lede">${isNota ? "Critério de seleção da compilação e evolução do procedimento ao longo da conversa." : "Quadro de padrões recorrentes e revisões. Toque no nome de uma carta para abri-la."}</p>
+        <div class="prose" id="prose">${isNota ? D.intro + "<hr>" + D.nota : D.sintese}</div>
+      </div></main>`;
+    const prose = app.querySelector("#prose");
+    linkify(prose, null);
+    highlightDom(prose);
+  }
+
+  // ---------- routing ----------
+  let lastRoute = "";
+  function route() {
+    const h = location.hash.replace(/^#\/?/, "");
+    const [kind, id, tab] = h.split("/");
+    const wasHome = lastRoute === "" || lastRoute === "home";
+    if (wasHome && kind !== "" && kind !== undefined) state.homeScroll = window.scrollY;
+    const sameCard = kind === "c" && lastRoute.startsWith("c/" + id + "/");
+
+    if (kind === "c") {
+      const y = window.scrollY;
+      const marks = renderCard(id, tab);
+      if (sameCard) window.scrollTo(0, y);
+      else {
+        window.scrollTo(0, 0);
+        if (marks) requestAnimationFrame(() => {
+          const m = app.querySelector("#prose mark");
+          if (m) m.scrollIntoView({ block: "center" });
+        });
+      }
+      lastRoute = `c/${id}/${tab || ""}`;
+    } else if (kind === "metodo" || kind === "sintese") {
+      renderDoc(kind); window.scrollTo(0, 0); lastRoute = kind;
+    } else {
+      renderHome(); window.scrollTo(0, state.homeScroll); lastRoute = "home";
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  // swipe between cards
+  let sx = 0, sy = 0, st = 0;
+  document.addEventListener("touchstart", e => {
+    if (!lastRoute.startsWith("c/") || e.touches.length !== 1) return;
+    if (e.target.closest(".chips, .tabs, .pager")) { st = 0; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (!st || !lastRoute.startsWith("c/")) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    const fast = Date.now() - st < 600;
+    st = 0;
+    if (!fast || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    const link = app.querySelector(dx < 0 ? ".pager a.next" : ".pager a.prev");
+    if (link) location.hash = link.getAttribute("href");
+  }, { passive: true });
+
+  // keyboard: ← → between cards, / to search, Esc home
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input, textarea")) { if (e.key === "Escape") e.target.blur(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const z = document.querySelector(".zoom");
+    if (z && e.key === "Escape") { z.remove(); return; }
+    if (lastRoute.startsWith("c/")) {
+      if (e.key === "ArrowRight") { const a = app.querySelector(".pager a.next"); if (a) location.hash = a.getAttribute("href"); }
+      if (e.key === "ArrowLeft") { const a = app.querySelector(".pager a.prev"); if (a) location.hash = a.getAttribute("href"); }
+    }
+    if (e.key === "Escape" && lastRoute !== "home") location.hash = "#/";
+    if (e.key === "/") { e.preventDefault(); if (lastRoute !== "home") location.hash = "#/"; setTimeout(() => { const q = app.querySelector("#q"); if (q) q.focus(); }, 0); }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>

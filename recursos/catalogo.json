@@ -1,0 +1,1559 @@
+{
+ "title": "Tarot resources catalog",
+ "generated": "2026-12-07",
+ "note": "Exploratory map. Licenses come from GitHub search metadata, Hugging Face cards or the source page; always re-check before reuse.",
+ "license_flags": {
+  "pd": "Public domain / CC0: reuse freely",
+  "open": "Open license, attribution or notice required",
+  "open-sa": "Open but share-alike/copyleft",
+  "open-nc": "Usable, non-commercial only",
+  "unclear": "Unclear or unverified: read terms first",
+  "none": "No license: all rights reserved by default",
+  "proprietary": "Read/consult only"
+ },
+ "entries": [
+  {
+   "id": "pkt-structured",
+   "name": "Waite's Pictorial Key, structured (78 cards)",
+   "url": "https://huggingface.co/datasets/npobognik/pictorial-key-to-the-tarot",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC0-1.0",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Waite 1910 card chapters as JSON: picture descriptions, upright/reversed, extra minor meanings.",
+   "relates_to": "waite-analises, tarot-polis"
+  },
+  {
+   "id": "startarot-rws",
+   "name": "StarTarot RWS historical meanings + Golden Dawn",
+   "url": "https://huggingface.co/datasets/StarTarotOnline/tarot-rws-historical-meanings",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "One record per card: Waite meanings plus Golden Dawn correspondences. Zenodo DOI. Commercial publisher.",
+   "relates_to": "tarot-polis"
+  },
+  {
+   "id": "metabismuth-json",
+   "name": "tarot-json",
+   "url": "https://github.com/metabismuth/tarot-json",
+   "section": "data",
+   "kind": "dataset",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Classic small JSON of the 78 cards with images; widely forked.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarotoo",
+   "name": "Tarotoo tarot dataset (+ MCP server)",
+   "url": "https://github.com/Tarotoo-com/tarotoo-tarot-dataset",
+   "section": "data",
+   "kind": "dataset",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "78 RWS cards as JSON/JSONL/CSV, packages, also on Kaggle and HF. Commercial site behind it.",
+   "relates_to": ""
+  },
+  {
+   "id": "fatesight-6lang",
+   "name": "Tarot 78 cards in 6 languages (incl. pt-BR)",
+   "url": "https://huggingface.co/datasets/fatesight/tarot-78-cards-6-languages",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "en",
+    "es",
+    "it",
+    "de",
+    "fr",
+    "pt"
+   ],
+   "note": "Short upright/reversed meanings, parallel across EN/ES/IT/DE/FR/PT-BR. Written by a commercial reading site.",
+   "relates_to": ""
+  },
+  {
+   "id": "love-oracle-22lang",
+   "name": "Love-oracle tarot dataset, 22 languages",
+   "url": "https://github.com/Misko4b/love-oracle-tarot-dataset",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "multi"
+   ],
+   "note": "Love keywords upright/reversed, element, yes/no polarity in 22 languages.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarovia",
+   "name": "Tarovia tarot card meanings (EN + ZH)",
+   "url": "https://github.com/secondwindlimited/tarovia-tarot-card-meanings",
+   "section": "data",
+   "kind": "dataset",
+   "license": "NOASSERTION",
+   "flag": "unclear",
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "note": "78 meanings as JSON. License field unrecognised by GitHub; read before reuse.",
+   "relates_to": ""
+  },
+  {
+   "id": "smallcat-cc0",
+   "name": "tarot-card-data (CC0)",
+   "url": "https://github.com/smallcat419/tarot-card-data",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC0 (per description)",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "78 cards, keywords, interpretations. No license file detected by GitHub; description says CC0.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarot-spread-sdk",
+   "name": "tarot-spread-sdk (TypeScript)",
+   "url": "https://github.com/mamta-epili/tarot-spread-sdk",
+   "section": "data",
+   "kind": "library",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Deterministic zero-dependency SDK: 78-card data, 8 spreads, seeded daily draws.",
+   "relates_to": ""
+  },
+  {
+   "id": "marselia-decks",
+   "name": "Historical Tarot Decks (Marselia)",
+   "url": "https://huggingface.co/datasets/marselia/historical-tarot-decks",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Metadata for 58 decks, 3,839 cards, 2,109 scan records (c.1440-2019). Image URLs only. Zenodo DOI.",
+   "relates_to": "img/ (Visconti-Sforza)"
+  },
+  {
+   "id": "foolmade-decks",
+   "name": "Historical Tarot & Oracle Decks (foolmade)",
+   "url": "https://huggingface.co/datasets/foolmade/historical-tarot-decks",
+   "section": "data",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "35 historical decks (Cary-Yale Visconti 1440s to Kurtzahn 1920): date, maker, holding institution, survival.",
+   "relates_to": ""
+  },
+  {
+   "id": "lenormand-json",
+   "name": "lenormand-json",
+   "url": "https://github.com/KevinGuo1007/lenormand-json",
+   "section": "data",
+   "kind": "dataset",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Lenormand counterpart of tarot-json.",
+   "relates_to": "lenormand-app"
+  },
+  {
+   "id": "lenormand-repo-zh",
+   "name": "lenormandRepo",
+   "url": "https://github.com/StellaWQL/lenormandRepo",
+   "section": "data",
+   "kind": "collection",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "zh"
+   ],
+   "note": "Chinese-language Lenormand reference collection (70 stars). No license.",
+   "relates_to": "lenormand-app"
+  },
+  {
+   "id": "arcanum-pt",
+   "name": "Arcanum (deck-agnostic API, PT)",
+   "url": "https://github.com/Eli15x/Arcanum",
+   "section": "data",
+   "kind": "api",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "pt"
+   ],
+   "note": "Brazilian open project: structured data for several deck systems. No license file.",
+   "relates_to": ""
+  },
+  {
+   "id": "pkt-wikisource",
+   "name": "The Pictorial Key to the Tarot (Wikisource)",
+   "url": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot",
+   "section": "texts",
+   "kind": "text",
+   "license": "Public domain (US); check EU/UK",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Waite 1910/1911, transcribed and proofread.",
+   "relates_to": "waite-analises"
+  },
+  {
+   "id": "sacred-texts-tarot",
+   "name": "sacred-texts.com tarot section",
+   "url": "https://sacred-texts.com/tarot/index.htm",
+   "section": "texts",
+   "kind": "collection",
+   "license": "Mixed; mostly public domain",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "PKT, Mathers' The Tarot (1888) and more, plus a copyright FAQ about RWS.",
+   "relates_to": ""
+  },
+  {
+   "id": "gutenberg-43548",
+   "name": "The Illustrated Key to the Tarot (de Laurence 1918 = Waite's PKT)",
+   "url": "https://www.gutenberg.org/ebooks/43548",
+   "section": "texts",
+   "kind": "text",
+   "license": "Public domain (US)",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Unauthorised 1918 facsimile of Waite's text. Clean Gutenberg edition.",
+   "relates_to": ""
+  },
+  {
+   "id": "gutenberg-42008",
+   "name": "Telling Fortunes by Cards (Mohammed Ali)",
+   "url": "https://www.gutenberg.org/ebooks/42008",
+   "section": "texts",
+   "kind": "text",
+   "license": "Public domain (US)",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Playing-card cartomancy methods.",
+   "relates_to": "playing-card cartomancy"
+  },
+  {
+   "id": "gutenberg-19687",
+   "name": "The Square of Sevens (Stevenson)",
+   "url": "https://www.gutenberg.org/ebooks/19687",
+   "section": "texts",
+   "kind": "text",
+   "license": "Public domain (US)",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "A 19th-c. card-divination method on a 7x7 grid of ordinary playing cards.",
+   "relates_to": "playing-card cartomancy"
+  },
+  {
+   "id": "manual-cartomancy",
+   "name": "Manual of Cartomancy and Occult Divination (Grand Orient = Waite), 1909",
+   "url": "https://archive.org/download/soi-book-collection-3/manual-of-cartomancy-and-occult-divination.pdf",
+   "section": "texts",
+   "kind": "text",
+   "license": "Likely public domain (Waite d. 1942); verify",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Waite under a pseudonym; covers playing cards, tarot and other methods.",
+   "relates_to": ""
+  },
+  {
+   "id": "calleja-1876",
+   "name": "Arte de echar las cartas por medio de la baraja española (Calleja, Madrid 1876)",
+   "url": "https://bdh.bne.es",
+   "section": "texts",
+   "kind": "text",
+   "license": "Probably public domain; not located",
+   "flag": "unclear",
+   "languages": [
+    "es"
+   ],
+   "note": "Cited as held by the Biblioteca Digital Hispánica; I could not reach the record. Search BDH by title.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "core-es-cartomancia",
+   "name": "Old Spanish cartomancy text (core.ac.uk PDF)",
+   "url": "https://core.ac.uk/download/335291521.pdf",
+   "section": "texts",
+   "kind": "text",
+   "license": "Unknown",
+   "flag": "unclear",
+   "languages": [
+    "es"
+   ],
+   "note": "Period spelling; date and rights not verified.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "gebelin-1781",
+   "name": "Court de Gébelin, Le Monde primitif vol. 8 (1781): 'Du Jeu des Tarots'",
+   "url": "https://en.wikipedia.org/wiki/Antoine_Court_de_G%C3%A9belin",
+   "section": "texts",
+   "kind": "text",
+   "license": "Public domain",
+   "flag": "pd",
+   "languages": [
+    "fr"
+   ],
+   "note": "Origin of the occult tarot (Egyptian myth). Scans via Google Books/Gallica; BnF facsimile record exists.",
+   "relates_to": ""
+  },
+  {
+   "id": "rws-1920-hf",
+   "name": "1920 Rider-Waite tarot (public-domain scans)",
+   "url": "https://huggingface.co/datasets/multimodalart/1920-raider-waite-tarot-public-domain",
+   "section": "images",
+   "kind": "dataset",
+   "license": "No license tag; source deck PD in US",
+   "flag": "pd",
+   "languages": [],
+   "note": "78 scans used to train the FLUX tarot LoRA. A cleaned variant also exists.",
+   "relates_to": ""
+  },
+  {
+   "id": "mixvlad-decks",
+   "name": "TarotCards: public-domain decks + tools",
+   "url": "https://github.com/mixvlad/TarotCards",
+   "section": "images",
+   "kind": "collection",
+   "license": "MIT (code)",
+   "flag": "open",
+   "languages": [],
+   "note": "Rider-Waite, Sola Busca, Marseille and more, with Python resize tools.",
+   "relates_to": "gen/"
+  },
+  {
+   "id": "woodcut-tarot",
+   "name": "Woodcut Tarot: full Noblet Marseille in SVG",
+   "url": "https://github.com/SONDLecT/woodcut-tarot",
+   "section": "images",
+   "kind": "vector",
+   "license": "CC0-1.0",
+   "flag": "pd",
+   "languages": [],
+   "note": "All 78 cards traced as SVG from Jean Noblet (Paris c.1650).",
+   "relates_to": "gen/, taro-quebrado"
+  },
+  {
+   "id": "tarot-decks-cc0",
+   "name": "tarot-decks-cc0",
+   "url": "https://github.com/zipius1/tarot-decks-cc0",
+   "section": "images",
+   "kind": "collection",
+   "license": "CC0 (claimed)",
+   "flag": "pd",
+   "languages": [],
+   "note": "CC0/PD tarot, Marseille, Lenormand and oracle decks for apps. No license file detected.",
+   "relates_to": ""
+  },
+  {
+   "id": "recursive-tarot",
+   "name": "The Recursive Tarot",
+   "url": "https://github.com/PlayfulProcess/recursive-tarot",
+   "section": "images",
+   "kind": "collection",
+   "license": "Apache-2.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Scholarship-grounded genealogy of historical decks, rendered from PD sources.",
+   "relates_to": ""
+  },
+  {
+   "id": "beinecke-visconti",
+   "name": "Cary-Yale Visconti tarot (Beinecke)",
+   "url": "https://beinecke.library.yale.edu/node/64988",
+   "section": "images",
+   "kind": "museum",
+   "license": "Check Yale terms per image",
+   "flag": "unclear",
+   "languages": [],
+   "note": "Hand-painted c.1428-47; record says fully digitised (67 cards).",
+   "relates_to": "img/ (Visconti-Sforza)"
+  },
+  {
+   "id": "cary-db",
+   "name": "Cary Playing Card Database (Yale)",
+   "url": "https://beinecke.library.yale.edu/node/64904",
+   "section": "images",
+   "kind": "museum",
+   "license": "Check per item",
+   "flag": "unclear",
+   "languages": [],
+   "note": "Thousands of decks incl. Marseille, animal tarots, Este cards.",
+   "relates_to": ""
+  },
+  {
+   "id": "yale-marseille",
+   "name": "Ancien Tarot de Marseille (Yale digital)",
+   "url": "https://collections.library.yale.edu/catalog/10991686",
+   "section": "images",
+   "kind": "museum",
+   "license": "Check per item",
+   "flag": "unclear",
+   "languages": [
+    "fr"
+   ],
+   "note": "78-card Marseille-type deck, digitised.",
+   "relates_to": ""
+  },
+  {
+   "id": "morgan-vs",
+   "name": "Visconti-Sforza cards, Morgan Library (MS M.630)",
+   "url": "https://www.themorgan.org/node/186226",
+   "section": "images",
+   "kind": "museum",
+   "license": "Morgan terms",
+   "flag": "unclear",
+   "languages": [],
+   "note": "35 of the cards; curator video. Morgan online tarot exhibition also uses Brera images.",
+   "relates_to": "img/ (Visconti-Sforza)"
+  },
+  {
+   "id": "morgan-exhibition",
+   "name": "Morgan online exhibition: Tarot",
+   "url": "https://www.themorgan.org/exhibitions/online/tarot/12",
+   "section": "images",
+   "kind": "museum",
+   "license": "Morgan terms",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Curated online show; exhibition labels PDF also public.",
+   "relates_to": ""
+  },
+  {
+   "id": "gallica-marseille",
+   "name": "BnF Gallica: Marseille-type deck, Paul Marteau collection",
+   "url": "https://www.europeana.eu/en/item/9200518/ark__12148_btv1b10537348r",
+   "section": "images",
+   "kind": "museum",
+   "license": "BnF: free non-commercial reuse",
+   "flag": "open-nc",
+   "languages": [
+    "fr"
+   ],
+   "note": "77 stencil-coloured woodcut cards, 154 views. Catalogue attribution looks odd; verify.",
+   "relates_to": ""
+  },
+  {
+   "id": "bnf-vachier",
+   "name": "BnF: Vachier tarot (1639)",
+   "url": "https://www.bnf.fr/fr/un-tarot-qui-rebat-les-cartes-collections",
+   "section": "images",
+   "kind": "museum",
+   "license": "BnF terms",
+   "flag": "open-nc",
+   "languages": [
+    "fr"
+   ],
+   "note": "Newly acquired 1639 deck, announced for Gallica.",
+   "relates_to": ""
+  },
+  {
+   "id": "cooper-minchiate",
+   "name": "Cooper Hewitt: Florentine Minchiate cards",
+   "url": "https://collection.cooperhewitt.org/objects/18165947",
+   "section": "images",
+   "kind": "museum",
+   "license": "CC0",
+   "flag": "pd",
+   "languages": [],
+   "note": "17th-c. Minchiate (97-card Florentine tarot) with Smithsonian Open Access.",
+   "relates_to": ""
+  },
+  {
+   "id": "met-tarot",
+   "name": "The Met: Perspectives on tarot",
+   "url": "https://www.metmuseum.org/perspectives/tarot",
+   "section": "images",
+   "kind": "museum",
+   "license": "Met Open Access for PD objects",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Essay and deck holdings; object-level open access (e.g. Niki de Saint Phalle).",
+   "relates_to": ""
+  },
+  {
+   "id": "pdr-sola-busca",
+   "name": "Public Domain Review: Sola Busca",
+   "url": "https://publicdomainreview.org/collection/sola-busca/",
+   "section": "images",
+   "kind": "museum",
+   "license": "Public domain images",
+   "flag": "pd",
+   "languages": [
+    "en"
+   ],
+   "note": "Oldest complete 78-card deck (engraved c.1491, Brera).",
+   "relates_to": ""
+  },
+  {
+   "id": "wopc",
+   "name": "World of Playing Cards (wopc.co.uk)",
+   "url": "https://www.wopc.co.uk/tarot/divination",
+   "section": "images",
+   "kind": "reference",
+   "license": "Site copyright",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Huge illustrated reference on tarot, cartomancy and regional patterns incl. Spanish suits.",
+   "relates_to": ""
+  },
+  {
+   "id": "rws-commons",
+   "name": "Rider-Waite tarot on Wikipedia/Wikimedia Commons",
+   "url": "https://en.wikipedia.org/wiki/Rider%E2%80%93Waite_Tarot",
+   "section": "images",
+   "kind": "collection",
+   "license": "Public domain (per Commons)",
+   "flag": "pd",
+   "languages": [],
+   "note": "The article links to the Commons media category with 1909 scans.",
+   "relates_to": ""
+  },
+  {
+   "id": "ogal-major",
+   "name": "OpenGameArt: tarot major arcana",
+   "url": "https://opengameart.org/content/tarot-cards-major-arcana",
+   "section": "images",
+   "kind": "art",
+   "license": "See page",
+   "flag": "unclear",
+   "languages": [],
+   "note": "Game-art set; check license on the page.",
+   "relates_to": ""
+  },
+  {
+   "id": "spanish-svg",
+   "name": "Spanish playing cards in SVG (baraja española)",
+   "url": "https://github.com/gjenkins20/spanish-playing-cards-svg",
+   "section": "vector",
+   "kind": "vector",
+   "license": "CC BY-SA 3.0 (per description)",
+   "flag": "open-sa",
+   "languages": [
+    "es"
+   ],
+   "note": "High-quality SVG of the traditional Spanish deck.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "tarot-french-svg",
+   "name": "French-suited tarot cards SVG",
+   "url": "https://github.com/esHome33/tarot_french_cards",
+   "section": "vector",
+   "kind": "vector",
+   "license": "CC0-1.0",
+   "flag": "pd",
+   "languages": [
+    "fr"
+   ],
+   "note": "Cards for the French tarot game (trumps 1-21, Excuse).",
+   "relates_to": ""
+  },
+  {
+   "id": "svg-cards",
+   "name": "SVG-cards (David Bellot / htdebeer)",
+   "url": "https://github.com/htdebeer/SVG-cards",
+   "section": "vector",
+   "kind": "vector",
+   "license": "LGPL-2.1",
+   "flag": "open-sa",
+   "languages": [],
+   "note": "Standard 52-card deck in one SVG; widely used.",
+   "relates_to": "playing-card cartomancy"
+  },
+  {
+   "id": "vector-cards",
+   "name": "Vector Playing Cards (Chris Aguilar)",
+   "url": "https://sourceforge.net/projects/vector-cards/",
+   "section": "vector",
+   "kind": "vector",
+   "license": "LGPL-3.0",
+   "flag": "open-sa",
+   "languages": [],
+   "note": "Hand-made poker-size SVG deck.",
+   "relates_to": "playing-card cartomancy"
+  },
+  {
+   "id": "backdeck",
+   "name": "BackDeck: card backs in SVG",
+   "url": "https://github.com/victorwestmann/BackDeck",
+   "section": "vector",
+   "kind": "vector",
+   "license": "AGPL-3.0",
+   "flag": "open-sa",
+   "languages": [],
+   "note": "Recreations of tarot deck backs.",
+   "relates_to": ""
+  },
+  {
+   "id": "basteleur",
+   "name": "Basteleur typeface (CSS package)",
+   "url": "https://github.com/Ragoli/basteleur-css",
+   "section": "vector",
+   "kind": "font",
+   "license": "OFL-1.1",
+   "flag": "open",
+   "languages": [],
+   "note": "Typeface drawn with Tarot de Marseille lettering in mind.",
+   "relates_to": "gen/ skins"
+  },
+  {
+   "id": "flux-tarot",
+   "name": "flux-tarot-v1 (LoRA)",
+   "url": "https://huggingface.co/multimodalart/flux-tarot-v1",
+   "section": "ai",
+   "kind": "model",
+   "license": "other (FLUX.1-dev non-commercial base)",
+   "flag": "open-nc",
+   "languages": [],
+   "note": "RWS-style image LoRA trained on the 1920 PD scans. 152k downloads.",
+   "relates_to": "gen/"
+  },
+  {
+   "id": "flux-vintage",
+   "name": "flux-lora-vintage-tarot",
+   "url": "https://huggingface.co/dooart/flux-lora-vintage-tarot",
+   "section": "ai",
+   "kind": "model",
+   "license": "other (FLUX.1-dev base)",
+   "flag": "open-nc",
+   "languages": [],
+   "note": "Vintage tarot style LoRA.",
+   "relates_to": ""
+  },
+  {
+   "id": "ton618",
+   "name": "Ton618 Tarot Cards Flux LoRA",
+   "url": "https://huggingface.co/prithivMLmods/Ton618-Tarot-Cards-Flux-LoRA",
+   "section": "ai",
+   "kind": "model",
+   "license": "creativeml-openrail-m (+ FLUX.1-dev base)",
+   "flag": "open-nc",
+   "languages": [],
+   "note": "Another tarot-card style LoRA.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarot-ideogram4",
+   "name": "tarot-ideogram-4 / tarot-z-image / flux3-tarot",
+   "url": "https://huggingface.co/multimodalart/tarot-ideogram-4",
+   "section": "ai",
+   "kind": "model",
+   "license": "other",
+   "flag": "unclear",
+   "languages": [],
+   "note": "Same tarot style ported to newer image models (Ideogram 4, Z-Image, FLUX.3 klein).",
+   "relates_to": ""
+  },
+  {
+   "id": "tinyllama-tarot",
+   "name": "tinyllama-tarot-v1",
+   "url": "https://huggingface.co/barissglc/tinyllama-tarot-v1",
+   "section": "ai",
+   "kind": "model",
+   "license": "Apache-2.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Small chat model fine-tuned for readings (PEFT adapter, 108k downloads).",
+   "relates_to": ""
+  },
+  {
+   "id": "ru-tarot",
+   "name": "ru-tarot (Llama-3 8B, RU/EN)",
+   "url": "https://huggingface.co/coyotle/ru-tarot",
+   "section": "ai",
+   "kind": "model",
+   "license": "llama3",
+   "flag": "open",
+   "languages": [
+    "ru",
+    "en"
+   ],
+   "note": "Reading model with GGUF builds for local use.",
+   "relates_to": ""
+  },
+  {
+   "id": "dendory",
+   "name": "Dendory/tarot: 5,770 three-card readings",
+   "url": "https://huggingface.co/datasets/Dendory/tarot",
+   "section": "ai",
+   "kind": "dataset",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Synthetic: ChatGPT one-paragraph readings for random 3-card draws.",
+   "relates_to": "taro-quebrado"
+  },
+  {
+   "id": "prophet-50k",
+   "name": "The Prophet Tarot Zodiac 50K",
+   "url": "https://huggingface.co/datasets/WithinUsAI/The_Prophet_Tarot_Zodiac_50K",
+   "section": "ai",
+   "kind": "dataset",
+   "license": "none tagged",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "50k synthetic instruction examples (tarot + zodiac). Quality unknown.",
+   "relates_to": ""
+  },
+  {
+   "id": "haawke-images",
+   "name": "HaawkeNeural/tarot (images)",
+   "url": "https://huggingface.co/datasets/HaawkeNeural/tarot",
+   "section": "ai",
+   "kind": "dataset",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [],
+   "note": "Image folder dataset, 8.6k downloads.",
+   "relates_to": ""
+  },
+  {
+   "id": "roboflow-78",
+   "name": "Roboflow: Tarot Cards (78 classes)",
+   "url": "https://universe.roboflow.com/reconnaissance-tirage-de-tarot/tarot-cards-wxtw6-ulgwh",
+   "section": "ai",
+   "kind": "dataset",
+   "license": "See page",
+   "flag": "unclear",
+   "languages": [],
+   "note": "Computer-vision set with one class per card.",
+   "relates_to": ""
+  },
+  {
+   "id": "roboflow-de",
+   "name": "Roboflow: TarotVision DE classification",
+   "url": "https://universe.roboflow.com/tarotvision/tarotvision-de-classification/model/8/train/results",
+   "section": "ai",
+   "kind": "dataset",
+   "license": "See page",
+   "flag": "unclear",
+   "languages": [
+    "de"
+   ],
+   "note": "79 classes (78 + card back), classification.",
+   "relates_to": ""
+  },
+  {
+   "id": "chi26",
+   "name": "Interpretive Cultures: AI-assisted tarot divination (CHI '26)",
+   "url": "https://arxiv.org/abs/2602.11367",
+   "section": "ai",
+   "kind": "paper",
+   "license": "arXiv",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "HCI study: randomness, resonance and negotiated meaning when AI reads tarot.",
+   "relates_to": ""
+  },
+  {
+   "id": "sullivan2018",
+   "name": "Tarot-Based Narrative Generation (Sullivan, Eladhari, Cook 2018)",
+   "url": "https://pcgworkshop.com/archive/sullivan2018tarotbased.pdf",
+   "section": "ai",
+   "kind": "paper",
+   "license": "Author PDF",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Cards generate movie-like story synopses and taglines (PCG workshop / FDG).",
+   "relates_to": "combinations/"
+  },
+  {
+   "id": "semantikos",
+   "name": "SemantikosLab tarot",
+   "url": "https://github.com/SemantikosLab/semantikoslab-tarot",
+   "section": "ai",
+   "kind": "code",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "fr"
+   ],
+   "note": "Tarot as symbolic language: NLP, knowledge graphs, embeddings.",
+   "relates_to": ""
+  },
+  {
+   "id": "acp",
+   "name": "ACP: Archetype coordinate framework",
+   "url": "https://github.com/templeoflum/ACP",
+   "section": "ai",
+   "kind": "code",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Maps archetypes across mythology, psychology and divination with 8-dimensional coordinates.",
+   "relates_to": "taro-quebrado, combinations/"
+  },
+  {
+   "id": "dril-tarot",
+   "name": "dril-tarot (embedding matching)",
+   "url": "https://github.com/signalnine/dril-tarot",
+   "section": "ai",
+   "kind": "code",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Matches tweets to cards with embeddings: a template for matching any text to cards.",
+   "relates_to": ""
+  },
+  {
+   "id": "shuangxi",
+   "name": "shuangxi",
+   "url": "https://github.com/leeannmperry/shuangxi",
+   "section": "ai",
+   "kind": "code",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Generates new arcana by clustering word embeddings.",
+   "relates_to": ""
+  },
+  {
+   "id": "arcanite",
+   "name": "arcanite (Python reading engine)",
+   "url": "https://github.com/katelouie/arcanite",
+   "section": "engines",
+   "kind": "library",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Deterministic assembly of card meanings via RAG + optional LLM synthesis. On PyPI.",
+   "relates_to": "taro-quebrado"
+  },
+  {
+   "id": "tarot-js",
+   "name": "Tarot.js",
+   "url": "https://github.com/MarketingPipeline/Tarot.js",
+   "section": "engines",
+   "kind": "library",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "JS library for decks, custom spreads and draws.",
+   "relates_to": ""
+  },
+  {
+   "id": "ekelen-api",
+   "name": "tarot-api (ekelen)",
+   "url": "https://github.com/ekelen/tarot-api",
+   "section": "engines",
+   "kind": "api",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Most-starred REST API for RWS cards (416 stars).",
+   "relates_to": ""
+  },
+  {
+   "id": "deck-oracle",
+   "name": "deck-oracle",
+   "url": "https://github.com/thabata-marchi/deck-oracle",
+   "section": "engines",
+   "kind": "app",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "pt",
+    "en",
+    "es"
+   ],
+   "note": "Tarot + Lenormand reader: webcam card recognition, per-deck RAG over MCP, voice. PT/EN/ES.",
+   "relates_to": "lenormand-app"
+  },
+  {
+   "id": "tarot-skill-zh",
+   "name": "tarot-skill (agent skill)",
+   "url": "https://github.com/daman-ovo-0404/tarot-skill",
+   "section": "engines",
+   "kind": "agent",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "zh"
+   ],
+   "note": "Agent skill: 78 meanings, 6 spreads, a theory of card-to-card relations, true-random draw script.",
+   "relates_to": "combinations/"
+  },
+  {
+   "id": "esoteric-3d",
+   "name": "esoteric-tarot-3d (skill + MCP + dataset)",
+   "url": "https://github.com/gloriaowowo/esoteric-tarot-3d",
+   "section": "engines",
+   "kind": "agent",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "note": "Each RWS card annotated from its image so the AI 'sees' the card first.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarot-mcp",
+   "name": "tarot-mcp",
+   "url": "https://github.com/fzlzjerry/tarot-mcp",
+   "section": "engines",
+   "kind": "agent",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "MCP server for readings.",
+   "relates_to": ""
+  },
+  {
+   "id": "swift-tarot-mcp",
+   "name": "swift-tarot-mcp",
+   "url": "https://github.com/junebash/swift-tarot-mcp",
+   "section": "engines",
+   "kind": "agent",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "MCP server written in Swift.",
+   "relates_to": ""
+  },
+  {
+   "id": "hermetic-skill",
+   "name": "tarot-agent-skill (hermeticai)",
+   "url": "https://github.com/hermeticai/tarot-agent-skill",
+   "section": "engines",
+   "kind": "agent",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Agent skill with real shuffles and live-sourced meanings.",
+   "relates_to": ""
+  },
+  {
+   "id": "mingyu",
+   "name": "mingyu (48 divination engines)",
+   "url": "https://github.com/Brhiza/mingyu",
+   "section": "engines",
+   "kind": "app",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "zh"
+   ],
+   "note": "Local engine for 48 systems (bazi, ziwei, astrology, I Ching, tarot...) + MCP server.",
+   "relates_to": ""
+  },
+  {
+   "id": "taibu",
+   "name": "taibu",
+   "url": "https://github.com/hhszzzz/taibu",
+   "section": "engines",
+   "kind": "agent",
+   "license": "NOASSERTION",
+   "flag": "unclear",
+   "languages": [
+    "zh"
+   ],
+   "note": "Multi-system divination agent incl. tarot; MCP and Skills (840 stars).",
+   "relates_to": ""
+  },
+  {
+   "id": "chatgpt-divination",
+   "name": "chatgpt-tarot-divination",
+   "url": "https://github.com/dreamhunter2333/chatgpt-tarot-divination",
+   "section": "engines",
+   "kind": "app",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "zh"
+   ],
+   "note": "Most-starred tarot repo on GitHub: LLM tarot + Chinese systems.",
+   "relates_to": ""
+  },
+  {
+   "id": "arcana-os",
+   "name": "arcana-os",
+   "url": "https://github.com/priscilapower/arcana-os",
+   "section": "engines",
+   "kind": "library",
+   "license": "Apache-2.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Monorepo of tarot packages.",
+   "relates_to": ""
+  },
+  {
+   "id": "fz-tarot",
+   "name": "fz-tarot (Flipper Zero)",
+   "url": "https://github.com/pionaiki/fz-tarot",
+   "section": "devices",
+   "kind": "device",
+   "license": "GPL-3.0",
+   "flag": "open-sa",
+   "languages": [
+    "en"
+   ],
+   "note": "Tarot spread on a Flipper Zero gadget.",
+   "relates_to": ""
+  },
+  {
+   "id": "koplugin",
+   "name": "tarot.koplugin (KOReader e-readers)",
+   "url": "https://github.com/hluiz2628-blip/tarot.koplugin",
+   "section": "devices",
+   "kind": "device",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Draw cards, read meanings and save reflections on an e-ink reader.",
+   "relates_to": ""
+  },
+  {
+   "id": "obsidian-practice",
+   "name": "Obsidian Tarot Practice + PD decks",
+   "url": "https://github.com/w8s/obsidian-tarot-practice",
+   "section": "devices",
+   "kind": "plugin",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Intention-seeded randomness, physical or digital draws; companion repo of PD decks.",
+   "relates_to": ""
+  },
+  {
+   "id": "second-brain",
+   "name": "second-brain-tarot-plugin",
+   "url": "https://github.com/neon-weaver/second-brain-tarot-plugin",
+   "section": "devices",
+   "kind": "plugin",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Draws cards and reads them against your own Obsidian notes.",
+   "relates_to": ""
+  },
+  {
+   "id": "ascii-tarot",
+   "name": "ascii-tarot",
+   "url": "https://github.com/lawreka/ascii-tarot",
+   "section": "devices",
+   "kind": "cli",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "CLI readings with a full ASCII-art deck.",
+   "relates_to": ""
+  },
+  {
+   "id": "gesture-3d",
+   "name": "tarot (gesture-controlled 3D)",
+   "url": "https://github.com/rainbowyuyu/tarot",
+   "section": "devices",
+   "kind": "app",
+   "license": "Apache-2.0",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Pure hand-gesture tarot in 3D space; ritual and embodied-interaction design.",
+   "relates_to": ""
+  },
+  {
+   "id": "nfc-reader",
+   "name": "Arduino forum: NFC tarot reader on ESP32",
+   "url": "https://forum.arduino.cc/t/nano-esp32-nfc-tarot-reader-storing-78-variable-length-records-offlinegeneral-guidance/1456796",
+   "section": "devices",
+   "kind": "device",
+   "license": "Forum",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Physical cards with NFC tags read by a microcontroller.",
+   "relates_to": ""
+  },
+  {
+   "id": "oblique",
+   "name": "Oblique Strategies (data)",
+   "url": "https://github.com/joelparkerhenderson/oblique-strategies",
+   "section": "devices",
+   "kind": "dataset",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "en"
+   ],
+   "note": "Eno/Schmidt's prompt cards: a non-divinatory card oracle. Card texts are copyrighted.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarotgame-org",
+   "name": "A History of Games Played with the Tarot Pack (site)",
+   "url": "https://tarotgame.org/",
+   "section": "game",
+   "kind": "reference",
+   "license": "Site copyright",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Companion to Dummett & McLeod's two-volume history: rules for 200+ games.",
+   "relates_to": ""
+  },
+  {
+   "id": "pagat",
+   "name": "pagat.com (John McLeod)",
+   "url": "https://www.pagat.com",
+   "section": "game",
+   "kind": "reference",
+   "license": "Site copyright",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Rules of card games worldwide incl. tarot games and Spanish-deck games.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarotclub",
+   "name": "TarotClub",
+   "url": "https://github.com/tarotclub",
+   "section": "game",
+   "kind": "engine",
+   "license": "GPL-2.0",
+   "flag": "open-sa",
+   "languages": [
+    "fr"
+   ],
+   "note": "C++ engine for French tarot.",
+   "relates_to": ""
+  },
+  {
+   "id": "webtarot",
+   "name": "webtarot",
+   "url": "https://github.com/mmai/webtarot",
+   "section": "game",
+   "kind": "engine",
+   "license": "see repo",
+   "flag": "unclear",
+   "languages": [
+    "fr"
+   ],
+   "note": "French tarot online in Rust/WebAssembly.",
+   "relates_to": ""
+  },
+  {
+   "id": "rl-tarot",
+   "name": "RL-tarot",
+   "url": "https://github.com/sjoerdapp/RL-tarot",
+   "section": "game",
+   "kind": "research",
+   "license": "see repo",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Reinforcement-learning agent for French tarot.",
+   "relates_to": ""
+  },
+  {
+   "id": "olney",
+   "name": "olney-engine (52-card 'Mystic Test Book' system)",
+   "url": "https://github.com/sebastien88-stack/olney-engine",
+   "section": "spanish",
+   "kind": "code",
+   "license": "GPL-3.0",
+   "flag": "open-sa",
+   "languages": [
+    "fr"
+   ],
+   "note": "Olney Richmond's 52-card system: profiles, time cycles, cycles of life.",
+   "relates_to": "playing-card cartomancy"
+  },
+  {
+   "id": "tarog-pt",
+   "name": "Tarog (PT)",
+   "url": "https://github.com/tartaponei/Tarog",
+   "section": "spanish",
+   "kind": "app",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "pt"
+   ],
+   "note": "Brazilian tarot + baralho cigano player with numerology, no interpretations.",
+   "relates_to": "lenormand-app"
+  },
+  {
+   "id": "sforzameanings",
+   "name": "Sforzameanings (ES)",
+   "url": "https://github.com/gabilixsm-blip/Sforzameanings",
+   "section": "spanish",
+   "kind": "data",
+   "license": "none",
+   "flag": "none",
+   "languages": [
+    "es"
+   ],
+   "note": "Card meanings for the Spanish deck, Marseille and RWS side by side.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "wopc-naipes",
+   "name": "WOPC: Significado de los naipes españoles",
+   "url": "https://wopc.co.uk/tarot/cartomancy-oracle-and-divination-cards/significado-de-los-naipes",
+   "section": "spanish",
+   "kind": "reference",
+   "license": "Site copyright",
+   "flag": "proprietary",
+   "languages": [
+    "es"
+   ],
+   "note": "Historic Spanish-suited fortune-telling deck with meanings printed on the cards.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "fournier",
+   "name": "Fournier Museum of Playing Cards (Vitoria)",
+   "url": "https://en.wikipedia.org/wiki/Fournier_Museum_of_Playing_Cards",
+   "section": "spanish",
+   "kind": "museum",
+   "license": "—",
+   "flag": "unclear",
+   "languages": [
+    "es"
+   ],
+   "note": "24,000+ items, focused on the Spanish deck; now part of Bibat. No online catalogue found.",
+   "relates_to": "baraja española"
+  },
+  {
+   "id": "ufrj-cigano",
+   "name": "UFRJ thesis on baralho cigano (not opened)",
+   "url": "https://pantheon.ufrj.br/bitstream/11422/13854/1/LQuintilhano.pdf",
+   "section": "spanish",
+   "kind": "paper",
+   "license": "Institutional repository",
+   "flag": "unclear",
+   "languages": [
+    "pt"
+   ],
+   "note": "Brazilian academic work surfaced by search; content not verified.",
+   "relates_to": "lenormand-app"
+  },
+  {
+   "id": "open777",
+   "name": "Open 777 (Liber 777 as data)",
+   "url": "https://github.com/adamblvck/open_777",
+   "section": "cross",
+   "kind": "dataset",
+   "license": "see repo",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Crowley's correspondence tables (Tree of Life, tarot, astrology, colours...) as JSON/CSV, ~98% complete.",
+   "relates_to": "tarot-polis, combinations/"
+  },
+  {
+   "id": "iching-wilhelm",
+   "name": "I Ching Wilhelm-Baynes dataset",
+   "url": "https://github.com/adamblvck/iching-wilhelm-dataset",
+   "section": "cross",
+   "kind": "dataset",
+   "license": "MIT (code); translation copyrighted",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "64 hexagrams as JSON/CSV. The 1950 translation itself is still under copyright.",
+   "relates_to": ""
+  },
+  {
+   "id": "iching-cc",
+   "name": "I Ching hexagrams + trigrams JSON",
+   "url": "https://github.com/shengyustudio/i-ching-hexagrams",
+   "section": "cross",
+   "kind": "dataset",
+   "license": "CC-BY-4.0",
+   "flag": "open",
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "note": "Classical text, pinyin, English names, plain meanings.",
+   "relates_to": ""
+  },
+  {
+   "id": "iching-cc0",
+   "name": "iching-dataset (structural, CC0)",
+   "url": "https://github.com/frankchen-sketch/iching-dataset",
+   "section": "cross",
+   "kind": "dataset",
+   "license": "CC0 (per description)",
+   "flag": "pd",
+   "languages": [
+    "zh"
+   ],
+   "note": "64 hexagrams + 384 lines with structural data.",
+   "relates_to": ""
+  },
+  {
+   "id": "geomancy",
+   "name": "geomancy (Python charts)",
+   "url": "https://github.com/theratbeing/geomancy",
+   "section": "cross",
+   "kind": "code",
+   "license": "GPL-3.0",
+   "flag": "open-sa",
+   "languages": [
+    "en"
+   ],
+   "note": "Generates geomantic charts: 16 binary figures, a natural combinatorial cousin of the cards.",
+   "relates_to": ""
+  },
+  {
+   "id": "geomancy-princeton",
+   "name": "Geomantic figure qualities (Princeton page)",
+   "url": "https://www.princeton.edu/~ezb/geomancy/figures.html",
+   "section": "cross",
+   "kind": "reference",
+   "license": "—",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Qualities of the 16 figures from a Middle English De geomantia.",
+   "relates_to": ""
+  },
+  {
+   "id": "thoth-handbook",
+   "name": "Toth Tarot Handbook",
+   "url": "https://github.com/ctrlaltjakub/Toth-Tarot-Handbook",
+   "section": "cross",
+   "kind": "app",
+   "license": "MIT",
+   "flag": "open",
+   "languages": [
+    "en"
+   ],
+   "note": "Interactive encyclopedia of the Thoth deck with Tree of Life and astrology cross-links.",
+   "relates_to": ""
+  },
+  {
+   "id": "calvino-odi",
+   "name": "ODI / BACODI: ontology of Calvino's Crossed Destinies",
+   "url": "https://umanisticadigitale.unibo.it/article/view/19013",
+   "section": "cross",
+   "kind": "paper",
+   "license": "Open access journal",
+   "flag": "open",
+   "languages": [
+    "it",
+    "en"
+   ],
+   "note": "Formal ontology + knowledge base of cards as narrative units; MACODI browser.",
+   "relates_to": "combinations/, pairing/"
+  },
+  {
+   "id": "calvino-site",
+   "name": "ODI project site (Bologna)",
+   "url": "https://projects.dharc.unibo.it/odi/significati/diavolo",
+   "section": "cross",
+   "kind": "app",
+   "license": "—",
+   "flag": "unclear",
+   "languages": [
+    "it"
+   ],
+   "note": "Browse a card's meanings across Calvino's stories.",
+   "relates_to": "pairing/"
+  },
+  {
+   "id": "yarnspinner",
+   "name": "Tarot & Yarn Spinner (procedural storytelling)",
+   "url": "https://yarnspinner.dev/blog/tarot-yarn-spinner/",
+   "section": "cross",
+   "kind": "article",
+   "license": "—",
+   "flag": "unclear",
+   "languages": [
+    "en"
+   ],
+   "note": "Game-writing view of tarot as a story engine; cites Cat Manning's chapter.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarothistory",
+   "name": "Tarot History Forum",
+   "url": "https://www.forum.tarothistory.com",
+   "section": "scholarship",
+   "kind": "community",
+   "license": "—",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Main research community; reading lists and source threads.",
+   "relates_to": ""
+  },
+  {
+   "id": "trionfi",
+   "name": "trionfi.com",
+   "url": "http://trionfi.com",
+   "section": "scholarship",
+   "kind": "reference",
+   "license": "—",
+   "flag": "proprietary",
+   "languages": [
+    "en",
+    "it",
+    "de"
+   ],
+   "note": "Early-history research incl. Franco Pratesi's papers.",
+   "relates_to": ""
+  },
+  {
+   "id": "naibi",
+   "name": "naibi.net (Franco Pratesi)",
+   "url": "http://www.naibi.net",
+   "section": "scholarship",
+   "kind": "reference",
+   "license": "—",
+   "flag": "proprietary",
+   "languages": [
+    "it",
+    "en"
+   ],
+   "note": "Archival research on early Italian cards.",
+   "relates_to": ""
+  },
+  {
+   "id": "tarot-heritage",
+   "name": "Tarot Heritage: French occult tarot",
+   "url": "https://tarot-heritage.com/history-4/french-occult-tarot/",
+   "section": "scholarship",
+   "kind": "reference",
+   "license": "—",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Readable history (Gébelin, Etteilla, Lévi, Papus...).",
+   "relates_to": ""
+  },
+  {
+   "id": "semetsky",
+   "name": "Semetsky, 'Reading signs: Semiotics and depth psychology' (Semiotica 2009)",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/semi.2009.060/pdf",
+   "section": "scholarship",
+   "kind": "paper",
+   "license": "Publisher",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Peirce + Jung + tarot.",
+   "relates_to": ""
+  },
+  {
+   "id": "dummett",
+   "name": "Dummett, The Game of Tarot (1980) and related books",
+   "url": "https://en.wikipedia.org/wiki/Tarot",
+   "section": "scholarship",
+   "kind": "book",
+   "license": "Copyrighted",
+   "flag": "proprietary",
+   "languages": [
+    "en"
+   ],
+   "note": "Core historical scholarship (also Decker/Depaulis/Dummett, A Wicked Pack of Cards).",
+   "relates_to": ""
+  }
+ ]
+}

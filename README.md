@@ -24,6 +24,9 @@ Em [`gen/layouts/`](./gen/layouts/) há seis protótipos de layout do gerador pa
 celular (retrato, uma mão) — mesmo motor, interfaces diferentes.
 Em [`gen/skins/`](./gen/skins/) há seis peles visuais da tela atual — mesma estrutura, só o estilo muda.
 
+### [`recursos/`](./recursos/)
+Mapa exploratório do que existe por aí ligado a tarô: dados, textos antigos, imagens de museus, modelos de IA, bibliotecas, dispositivos de leitura, baralho espanhol e sistemas vizinhos para cruzar sentidos. Cada item traz a licença sinalizada; o índice legível por máquina está em `catalogo.json`.
+
 ### [`combinations/`](./combinations/)
 Notas e documentação sobre dinâmicas e combinações de cartas — especialmente o Mago e A Torre.
 
@@ -38,6 +41,7 @@ tarô/
 ├── lenormand-app/     combinações e cartas do Lenormand (app web, celular)
 ├── waite-analises/    21 cartas analisadas: fonte, núcleo e análise (página única)
 ├── gen/               visualizador de arcanos (experimento)
+├── recursos/          catálogo de materiais externos (repos, dados, modelos, textos)
 ├── combinations/      notas sobre dinâmicas e combinações
 ├── new/               rascunhos e trabalho em andamento
 └── upload/            arquivos brutos e drafts
